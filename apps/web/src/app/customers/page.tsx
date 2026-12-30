@@ -3,7 +3,12 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
-import { apiFetch, getStoredToken, TenantInfo } from "@/lib/api";
+import {
+  apiFetch,
+  downloadAuthenticatedCsv,
+  getStoredToken,
+  TenantInfo,
+} from "@/lib/api";
 
 interface CustomerItem {
   id: string;
@@ -55,13 +60,26 @@ export default function CustomersPage() {
   return (
     <AppShell tenantName={tenant?.name}>
       <div className="mx-auto max-w-5xl space-y-6">
-        <header className="rounded-xl bg-white p-6 shadow-sm">
-          <h1 className="text-2xl font-bold text-brand-navy">
-            Customer Retention Intelligence
-          </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Repeat-job analysis, segmentation, maintenance &amp; reactivation candidates, and estimated LTV
-          </p>
+        <header className="flex flex-col justify-between gap-4 rounded-xl bg-white p-6 shadow-sm sm:flex-row sm:items-center">
+          <div>
+            <h1 className="text-2xl font-bold text-brand-navy">
+              Customer Retention Intelligence
+            </h1>
+            <p className="mt-1 text-sm text-slate-600">
+              Repeat-job analysis, segmentation, maintenance &amp; reactivation candidates, and estimated LTV
+            </p>
+          </div>
+          <button
+            onClick={() =>
+              downloadAuthenticatedCsv(
+                "/api/v1/customers/export.csv",
+                "growlocal_customers.csv"
+              )
+            }
+            className="rounded-lg border border-brand-navy px-4 py-2 text-sm font-semibold text-brand-navy"
+          >
+            Export CSV
+          </button>
         </header>
 
         {summary?.casl_notice && (

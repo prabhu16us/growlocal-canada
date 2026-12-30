@@ -68,3 +68,10 @@ Base URL: `/api/v1` (Health check at `/health`)
 - `GET /api/v1/dashboard/overview` — Aggregated Executive Dashboard with `location_id`, `channel`, `service_category`, `date_from`, `date_to` filters and `actual`/`estimated`/`unavailable` labels.
 - `GET /api/v1/billing/plans` — Returns CAD pricing hypothesis tiers.
 - `GET /api/v1/billing/subscription` & `POST /api/v1/billing/select-plan` — Tenant plan state with `live_billing_enabled=False`.
+
+## Public Capture, DSAR, Password & CSV Exports
+- `POST /api/v1/public/demo-requests` — Persists demo requests from the marketing site.
+- `POST /api/v1/public/enquiries/{location_id}` — Public website lead capture with deduplication.
+- `POST /api/v1/auth/change-password` — Updates authenticated user password.
+- `GET /api/v1/tenants/current/export` & `DELETE /api/v1/tenants/current` — PIPEDA / Quebec Law 25 DSAR export and workspace deletion.
+- `GET /api/v1/leads/export.csv` & `GET /api/v1/customers/export.csv` — Streaming CSV exports.

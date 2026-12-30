@@ -100,6 +100,23 @@ export default function IntegrationsPage() {
             );
           })}
         </div>
+
+        {locations[0] && (
+          <div className="rounded-xl bg-white p-6 shadow-sm">
+            <h2 className="text-base font-semibold text-brand-navy">
+              Live Website Lead Capture Endpoint
+            </h2>
+            <p className="mt-1 text-xs text-slate-600">
+              POST website contact forms directly to this location endpoint:
+            </p>
+            <pre className="mt-3 overflow-x-auto rounded-lg bg-brand-navy p-3 text-xs text-brand-teal">
+{`POST ${process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000"}/api/v1/public/enquiries/${locations[0].id}
+Content-Type: application/json
+
+{ "contact_name": "Jane Doe", "phone": "416-555-0123", "service_requested": "plumbing", "source_channel": "organic_seo" }`}
+            </pre>
+          </div>
+        )}
       </div>
     </AppShell>
   );

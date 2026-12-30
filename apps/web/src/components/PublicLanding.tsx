@@ -2,6 +2,8 @@
 
 import { FormEvent, useState } from "react";
 import Link from "next/link";
+import { apiFetch } from "@/lib/api";
+import { LABELS, Locale } from "@/lib/i18n";
 
 const MODULES = [
   {
@@ -141,15 +143,30 @@ const NAV_DROPDOWNS: Record<
 };
 
 export function PublicLanding() {
+  const [locale, setLocale] = useState<Locale>("en");
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [demoSubmitted, setDemoSubmitted] = useState(false);
+  const [demoError, setDemoError] = useState<string | null>(null);
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
+  const t = LABELS[locale];
 
-  const handleDemoSubmit = (e: FormEvent) => {
+  const handleDemoSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!company.trim() || !email.trim()) return;
-    setDemoSubmitted(true);
+    setDemoError(null);
+    try {
+      await apiFetch("/api/v1/public/demo-requests", {
+        method: "POST",
+        body: JSON.stringify({
+          company_name: company.trim(),
+          work_email: email.trim(),
+        }),
+      });
+      setDemoSubmitted(true);
+    } catch (err) {
+      setDemoError(err instanceof Error ? err.message : "Could not submit request");
+    }
   };
 
   return (
@@ -207,17 +224,24 @@ export function PublicLanding() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setLocale(locale === "en" ? "fr" : "en")}
+              className="rounded-md border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+            >
+              {locale === "en" ? "FR" : "EN"}
+            </button>
             <Link
               href="/login"
               className="rounded-lg border border-brand-navy px-4 py-2 text-sm font-semibold text-brand-navy hover:bg-slate-50"
             >
-              Client Login
+              {t.clientLogin}
             </Link>
             <Link
               href="/register"
               className="rounded-lg bg-brand-blue px-4 py-2 text-sm font-semibold text-white hover:bg-brand-navy"
             >
-              Get Started
+              {t.getStarted}
             </Link>
           </div>
         </div>
@@ -227,10 +251,10 @@ export function PublicLanding() {
       <section className="bg-brand-navy px-6 py-20 text-white">
         <div className="mx-auto max-w-4xl text-center">
           <span className="inline-block rounded-full bg-brand-teal/20 px-3 py-1 text-xs font-semibold text-brand-teal">
-            Built for Canadian Plumbing &amp; HVAC Contractors (2–10 Technicians)
+            {t.heroBadge}
           </span>
           <h1 className="mt-5 text-4xl font-bold tracking-tight sm:text-5xl">
-            Know where your next customer comes from. Understand what turns them into revenue.
+            {t.heroTitle}
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base text-white/80">
             GrowLocal connects local Google visibility, reviews, leads, and your contractor
@@ -377,8 +401,11 @@ export function PublicLanding() {
                 type="submit"
                 className="w-full rounded-lg bg-brand-blue py-2.5 text-sm font-semibold text-white hover:bg-brand-navy"
               >
-                Book a Demo
+                {t.bookDemo}
               </button>
+              {demoError && (
+                <p className="text-xs text-red-600">{demoError}</p>
+              )}
             </form>
           )}
         </div>

@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.8.0] - 2026-12-30 (High-Value Product & Compliance Features)
+### Added
+- Alembic migration `0007_high_value_features` adding `demo_requests` and encrypted `oauth_tokens` (Fernet AES vault in `app.core.vault`).
+- Public endpoints: `POST /api/v1/public/demo-requests` and `POST /api/v1/public/enquiries/{location_id}` with deduplication.
+- DSAR & Auth endpoints: `GET /api/v1/tenants/current/export`, `DELETE /api/v1/tenants/current`, and `POST /api/v1/auth/change-password`.
+- CSV exports: `GET /api/v1/leads/export.csv` and `GET /api/v1/customers/export.csv`.
+- Frontend: Team Management, Change Password & DSAR UI in `/settings`, Lead Capture Embed snippet in `/integrations`, CSV Export buttons in `/leads` & `/customers`, and EN/FR toggle on the public landing page.
+
 ## [0.7.0] - 2026-12-30 (Phase 7: Commercial Readiness, Executive Dashboard & Billing)
 ### Added
 - Alembic migration `0006_phase7_subscriptions` adding `subscriptions` with PostgreSQL RLS.

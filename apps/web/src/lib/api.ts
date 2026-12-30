@@ -73,3 +73,21 @@ export async function apiFetch<T>(
   }
   return res.json() as Promise<T>;
 }
+
+export async function downloadAuthenticatedCsv(
+  path: string,
+  filename: string
+): Promise<void> {
+  const token = getStoredToken();
+  const headers = new Headers();
+  if (token) headers.set("Authorization", `Bearer ${token}`);
+  const res = await fetch(`${API_BASE_URL}${path}`, { headers });
+  if (!res.ok) throw new Error("Export failed");
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}

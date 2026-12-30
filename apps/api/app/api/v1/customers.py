@@ -1,7 +1,10 @@
+import csv
+import io
 from collections import Counter
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
@@ -75,4 +78,49 @@ def read_customer_history(
         estimates_count=len(data["estimates"]),
         jobs_count=len(data["jobs"]),
         revenue_records_count=len(data["revenue_records"]),
+    )
+
+
+@router.get("/export.csv")
+def export_customers_csv(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> StreamingResponse:
+    profiles = build_customer_retention_profiles(db, tenant_id=current_user.tenant_id)
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(
+        [
+            "id",
+            "full_name",
+            "city",
+            "segment",
+            "total_jobs_count",
+            "measured_lifetime_revenue_cad",
+            "estimated_ltv_cad",
+            "maintenance_opportunity",
+            "reactivation_candidate",
+            "is_mock",
+        ]
+    )
+    for p in profiles:
+        writer.writerow(
+            [
+                str(p["id"]),
+                p["full_name"],
+                p["city"] or "",
+                p["segment"],
+                p["total_jobs_count"],
+                p["measured_lifetime_revenue_cad"],
+                p["estimated_ltv_cad"],
+                p["maintenance_opportunity"],
+                p["reactivation_candidate"],
+                p["is_mock"],
+            ]
+        )
+    buf.seek(0)
+    return StreamingResponse(
+        iter([buf.getvalue()]),
+        media_type="text/csv",
+        headers={"Content-Disposition": "attachment; filename=growlocal_customers.csv"},
     )

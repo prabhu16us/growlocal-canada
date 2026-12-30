@@ -3,7 +3,13 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
-import { apiFetch, getStoredToken, LocationInfo, TenantInfo } from "@/lib/api";
+import {
+  apiFetch,
+  downloadAuthenticatedCsv,
+  getStoredToken,
+  LocationInfo,
+  TenantInfo,
+} from "@/lib/api";
 
 interface LeadItem {
   id: string;
@@ -136,13 +142,23 @@ export default function LeadsPage() {
               Enquiry tracking, missed-call alerts, CPL &amp; response-time analytics
             </p>
           </div>
-          <button
-            onClick={handleSyncCalls}
-            disabled={busy || !locations[0]}
-            className="rounded-lg bg-brand-blue px-4 py-2 text-sm font-semibold text-white hover:bg-brand-navy disabled:opacity-50"
-          >
-            {busy ? "Syncing..." : "Sync Mock Call Tracking"}
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={() =>
+                downloadAuthenticatedCsv("/api/v1/leads/export.csv", "growlocal_leads.csv")
+              }
+              className="rounded-lg border border-brand-navy px-4 py-2 text-sm font-semibold text-brand-navy"
+            >
+              Export CSV
+            </button>
+            <button
+              onClick={handleSyncCalls}
+              disabled={busy || !locations[0]}
+              className="rounded-lg bg-brand-blue px-4 py-2 text-sm font-semibold text-white hover:bg-brand-navy disabled:opacity-50"
+            >
+              {busy ? "Syncing..." : "Sync Mock Call Tracking"}
+            </button>
+          </div>
         </header>
 
         <section className="grid gap-4 sm:grid-cols-4">

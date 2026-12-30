@@ -1,8 +1,11 @@
+import csv
+import io
 from collections import defaultdict
 from datetime import datetime, timezone
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from fastapi.responses import StreamingResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -361,4 +364,59 @@ def get_lead_summary(
         conversion_rate_pct=conv_rate,
         contains_mock_data=any(l.is_mock for l in leads),
         by_channel=by_channel,
+    )
+
+
+@router.get("/leads/export.csv")
+def export_leads_csv(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> StreamingResponse:
+    leads = list(
+        db.scalars(
+            select(Lead)
+            .where(Lead.tenant_id == current_user.tenant_id)
+            .order_by(Lead.received_at.desc())
+        ).all()
+    )
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(
+        [
+            "id",
+            "contact_name",
+            "phone",
+            "email",
+            "source_channel",
+            "lead_type",
+            "quality",
+            "stage",
+            "is_missed_call",
+            "response_time_minutes",
+            "data_origin",
+            "is_mock",
+        ]
+    )
+    for l in leads:
+        writer.writerow(
+            [
+                str(l.id),
+                l.contact_name,
+                l.phone_normalized or "",
+                l.email_normalized or "",
+                l.source_channel,
+                l.lead_type,
+                l.quality,
+                l.stage,
+                l.is_missed_call,
+                l.response_time_minutes if l.response_time_minutes is not None else "",
+                l.data_origin,
+                l.is_mock,
+            ]
+        )
+    buf.seek(0)
+    return StreamingResponse(
+        iter([buf.getvalue()]),
+        media_type="text/csv",
+        headers={"Content-Disposition": "attachment; filename=growlocal_leads.csv"},
     )

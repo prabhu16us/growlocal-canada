@@ -4,6 +4,7 @@ import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 import jwt
+from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
@@ -198,6 +199,11 @@ def refresh_tokens(payload: RefreshRequest, db: Session = Depends(get_db)) -> To
     )
 
 
+class ChangePasswordRequest(BaseModel):
+    current_password: str
+    new_password: str = Field(min_length=8, max_length=128)
+
+
 @router.get("/me", response_model=UserSummary)
 def get_me(current_user: User = Depends(get_current_user)) -> UserSummary:
     return UserSummary(
@@ -209,3 +215,29 @@ def get_me(current_user: User = Depends(get_current_user)) -> UserSummary:
         role_name=current_user.role.name if current_user.role else "viewer",
         created_at=current_user.created_at,
     )
+
+
+@router.post("/change-password")
+def change_password(
+    payload: ChangePasswordRequest,
+    request: Request,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> dict[str, str]:
+    if not verify_password(payload.current_password, current_user.hashed_password):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Current password is incorrect",
+        )
+    current_user.hashed_password = hash_password(payload.new_password)
+    record_audit_log(
+        db,
+        tenant_id=current_user.tenant_id,
+        actor_user_id=current_user.id,
+        action="auth.password_changed",
+        resource_type="user",
+        resource_id=str(current_user.id),
+        ip_address=request.client.host if request.client else None,
+    )
+    db.commit()
+    return {"status": "password_updated"}

@@ -13,6 +13,7 @@ from app.api.v1 import (
     health,
     integrations,
     leads,
+    public,
     reputation,
     tenants,
     users,
@@ -61,3 +62,4 @@ app.include_router(advisor.router, prefix="/api/v1")
 app.include_router(customers.router, prefix="/api/v1")
 app.include_router(dashboard.router, prefix="/api/v1")
 app.include_router(billing.router, prefix="/api/v1")
+app.include_router(public.router, prefix="/api/v1")
