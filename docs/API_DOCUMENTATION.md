@@ -63,3 +63,8 @@ Base URL: `/api/v1` (Health check at `/health`)
 - `GET /api/v1/customers` — Lists customers with segmentation, measured lifetime revenue, estimated LTV, and maintenance/reactivation flags.
 - `GET /api/v1/customers/retention-summary` — Returns repeat rate, segment counts, avg estimated LTV, and CASL notice.
 - `GET /api/v1/customers/{customer_id}/history` — Returns customer estimate, job, and revenue counts.
+
+## Executive Dashboard & Billing (Phase 7)
+- `GET /api/v1/dashboard/overview` — Aggregated Executive Dashboard with `location_id`, `channel`, `service_category`, `date_from`, `date_to` filters and `actual`/`estimated`/`unavailable` labels.
+- `GET /api/v1/billing/plans` — Returns CAD pricing hypothesis tiers.
+- `GET /api/v1/billing/subscription` & `POST /api/v1/billing/select-plan` — Tenant plan state with `live_billing_enabled=False`.

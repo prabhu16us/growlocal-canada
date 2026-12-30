@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.7.0] - 2026-12-30 (Phase 7: Commercial Readiness, Executive Dashboard & Billing)
+### Added
+- Alembic migration `0006_phase7_subscriptions` adding `subscriptions` with PostgreSQL RLS.
+- Module G Executive Dashboard (`GET /api/v1/dashboard/overview`) with location, channel, service category, and date filters plus `actual`/`estimated`/`unavailable` provenance labels.
+- CAD Pricing & Subscription endpoints (`/api/v1/billing/plans`, `/subscription`, `/select-plan`) with `live_billing_enabled=False` (no live charges).
+- Security headers middleware (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`).
+- Upgraded `/` Executive Dashboard and `/reports` page in Next.js.
+- Automated Phase 7 tests in `apps/api/tests/test_phase7_commercial.py`.
+
 ## [0.6.0] - 2026-12-30 (Phase 6: Customer Retention Intelligence)
 ### Added
 - Customer retention, segmentation (`vip_repeat`, `single_job`, `maintenance_due`, `at_risk_dormant`, `prospect_only`), and estimated LTV service (`app.services.retention`).

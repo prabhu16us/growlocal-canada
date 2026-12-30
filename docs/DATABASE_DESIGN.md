@@ -27,6 +27,9 @@
 ## Phase 5 Tables
 17. `ai_recommendations` — Grounded 6-part recommendations with `category`, `provider_used`, `status`, `supporting_data`, `confidence_level`, and `data_limitations`.
 
+## Phase 7 Tables
+18. `subscriptions` — Tenant plan tier (`local_presence`, `growth_intelligence`, `business_growth`, `managed_growth`), `monthly_price_cad`, `status`, and `live_billing_enabled` (`false`).
+
 ## Multi-Tenant Isolation
 - Every tenant-owned table includes an indexed `tenant_id` foreign key (`ON DELETE CASCADE`).
 - Alembic migration `0001_phase1_foundation` enables PostgreSQL Row-Level Security (RLS) on `roles`, `users`, `businesses`, `locations`, and `audit_logs` using `app.current_tenant_id`.
