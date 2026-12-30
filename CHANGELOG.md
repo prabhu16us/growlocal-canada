@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.6.0] - 2026-12-30 (Phase 6: Customer Retention Intelligence)
+### Added
+- Customer retention, segmentation (`vip_repeat`, `single_job`, `maintenance_due`, `at_risk_dormant`, `prospect_only`), and estimated LTV service (`app.services.retention`).
+- Customer Retention API endpoints (`/api/v1/customers`, `/api/v1/customers/retention-summary`, `/api/v1/customers/{id}/history`) with CASL consent notice.
+- Next.js `/customers` page and automated tests in `apps/api/tests/test_phase6_retention.py`.
+
 ## [0.5.0] - 2026-12-30 (Phase 5: AI Business Advisor)
 ### Added
 - Alembic migration `0005_phase5_ai_advisor` adding `ai_recommendations` with PostgreSQL RLS.

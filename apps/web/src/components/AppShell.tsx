@@ -10,7 +10,7 @@ const NAV_ITEMS = [
   { label: "Reputation", href: "/reputation", enabled: true },
   { label: "Leads", href: "/leads", enabled: true },
   { label: "Business Growth", href: "/growth", enabled: true },
-  { label: "Customers", href: "#phase-6", enabled: false },
+  { label: "Customers", href: "/customers", enabled: true },
   { label: "AI Advisor", href: "/advisor", enabled: true },
   { label: "Reports", href: "#phase-2", enabled: false },
   { label: "Integrations", href: "/integrations", enabled: true },

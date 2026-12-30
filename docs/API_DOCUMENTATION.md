@@ -58,3 +58,8 @@ Base URL: `/api/v1` (Health check at `/health`)
 - `POST /api/v1/advisor/analyze` — Generates and persists 6-part evidence-grounded recommendations (`observation`, `supporting_data`, `business_impact`, `recommended_action`, `confidence_level`, `data_limitations`).
 - `GET /api/v1/advisor/recommendations` — Lists tenant recommendations.
 - `PATCH /api/v1/advisor/recommendations/{id}/status` — Updates status (`active` | `acknowledged` | `dismissed`).
+
+## Customer Retention Intelligence (Phase 6)
+- `GET /api/v1/customers` — Lists customers with segmentation, measured lifetime revenue, estimated LTV, and maintenance/reactivation flags.
+- `GET /api/v1/customers/retention-summary` — Returns repeat rate, segment counts, avg estimated LTV, and CASL notice.
+- `GET /api/v1/customers/{customer_id}/history` — Returns customer estimate, job, and revenue counts.
