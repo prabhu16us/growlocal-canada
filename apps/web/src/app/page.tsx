@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
+import { PublicLanding } from "@/components/PublicLanding";
 import {
   apiFetch,
+  clearStoredTokens,
   getStoredToken,
   LocationInfo,
   TenantInfo,
@@ -53,7 +54,8 @@ function OriginBadge({ origin }: { origin: LabeledMetric["origin"] }) {
 }
 
 export default function ExecutiveDashboardPage() {
-  const router = useRouter();
+  const [authChecked, setAuthChecked] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState<UserSummary | null>(null);
   const [tenant, setTenant] = useState<TenantInfo | null>(null);
   const [locations, setLocations] = useState<LocationInfo[]>([]);
@@ -72,7 +74,8 @@ export default function ExecutiveDashboardPage() {
 
   useEffect(() => {
     if (!getStoredToken()) {
-      router.push("/login");
+      setIsAuthenticated(false);
+      setAuthChecked(true);
       return;
     }
     Promise.all([
@@ -84,10 +87,27 @@ export default function ExecutiveDashboardPage() {
         setUser(me);
         setTenant(t);
         setLocations(locs);
+        setIsAuthenticated(true);
         await loadDashboard("", "");
       })
-      .catch(() => router.push("/login"));
-  }, [router]);
+      .catch(() => {
+        clearStoredTokens();
+        setIsAuthenticated(false);
+      })
+      .finally(() => setAuthChecked(true));
+  }, []);
+
+  if (!authChecked) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-brand-bg text-sm text-slate-600">
+        Loading GrowLocal Canada...
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return <PublicLanding />;
+  }
 
   const handleFilterChange = (locId: string, ch: string) => {
     setLocationFilter(locId);
