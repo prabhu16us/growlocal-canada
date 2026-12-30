@@ -9,6 +9,7 @@ from app.api.v1 import (
     businesses,
     customers,
     dashboard,
+    google_oauth,
     growth,
     health,
     integrations,
@@ -54,6 +55,7 @@ app.include_router(users.router, prefix="/api/v1")
 app.include_router(businesses.router, prefix="/api/v1")
 app.include_router(audit_logs.router, prefix="/api/v1")
 app.include_router(integrations.router, prefix="/api/v1")
+app.include_router(google_oauth.router, prefix="/api/v1")
 app.include_router(visibility.router, prefix="/api/v1")
 app.include_router(reputation.router, prefix="/api/v1")
 app.include_router(leads.router, prefix="/api/v1")

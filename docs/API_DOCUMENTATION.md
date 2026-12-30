@@ -75,3 +75,9 @@ Base URL: `/api/v1` (Health check at `/health`)
 - `POST /api/v1/auth/change-password` — Updates authenticated user password.
 - `GET /api/v1/tenants/current/export` & `DELETE /api/v1/tenants/current` — PIPEDA / Quebec Law 25 DSAR export and workspace deletion.
 - `GET /api/v1/leads/export.csv` & `GET /api/v1/customers/export.csv` — Streaming CSV exports.
+
+## Live Google OAuth 2.0 (GSC & GA4)
+- `GET /api/v1/integrations/google/status` — Checks whether `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` are configured and whether the tenant is connected.
+- `POST /api/v1/integrations/google/authorize` — Returns Google OAuth 2.0 consent URL with signed `state`.
+- `GET /api/v1/integrations/google/callback` — Exchanges code, encrypts tokens in `oauth_tokens`, and marks `gsc`/`ga4` as `live`.
+- `POST /api/v1/integrations/google/sync-gsc` — Pulls live Google Search Console clicks, impressions, and average position (`is_mock=False`, `data_origin=measured`).

@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.9.0] - 2026-12-30 (Live Google OAuth 2.0 for GSC & GA4)
+### Added
+- Google OAuth 2.0 client (`app.integrations.google_oauth`) and endpoints (`/api/v1/integrations/google/status`, `/authorize`, `/callback`, `/sync-gsc`) storing encrypted tokens in `oauth_tokens`.
+- Live Google OAuth connect & GSC sync controls in `/integrations`.
+- Automated OAuth & live GSC sync tests in `apps/api/tests/test_google_oauth.py`.
+
 ## [0.8.0] - 2026-12-30 (High-Value Product & Compliance Features)
 ### Added
 - Alembic migration `0007_high_value_features` adding `demo_requests` and encrypted `oauth_tokens` (Fernet AES vault in `app.core.vault`).
