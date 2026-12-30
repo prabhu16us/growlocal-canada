@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.5.0] - 2026-12-30 (Phase 5: AI Business Advisor)
+### Added
+- Alembic migration `0005_phase5_ai_advisor` adding `ai_recommendations` with PostgreSQL RLS.
+- Provider-independent AI layer (`app.ai.provider`) supporting Gemini, OpenAI, Anthropic, and deterministic grounded fallback.
+- Evidence-grounded Advisor service (`app.services.advisor`) enforcing the 6-part recommendation schema and zero data fabrication.
+- Advisor API endpoints (`/api/v1/advisor/analyze`, `/recommendations`, `/recommendations/{id}/status`).
+- Next.js `/advisor` page and automated tests in `apps/api/tests/test_phase5_advisor.py`.
+
 ## [0.4.0] - 2026-12-30 (Phase 4: Business Growth & FSM Integrations)
 ### Added
 - Alembic migration `0004_phase4_business_growth` adding `customers`, `estimates`, `jobs`, and `revenue_records` with PostgreSQL RLS policies.

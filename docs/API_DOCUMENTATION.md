@@ -53,3 +53,8 @@ Base URL: `/api/v1` (Health check at `/health`)
 - `POST /api/v1/growth/sync-mock-jobber` — Idempotently syncs customers, estimates, jobs, and revenue from `MockJobberAdapter` and links them to tracked leads.
 - `GET /api/v1/growth/estimates` & `GET /api/v1/growth/jobs` — Lists tenant estimates and jobs.
 - `GET /api/v1/growth/summary` — Returns estimate acceptance rate, lost opportunities, booked/completed jobs, repeat customers, attributed revenue, and per-channel ROI.
+
+## AI Business Advisor (Phase 5)
+- `POST /api/v1/advisor/analyze` — Generates and persists 6-part evidence-grounded recommendations (`observation`, `supporting_data`, `business_impact`, `recommended_action`, `confidence_level`, `data_limitations`).
+- `GET /api/v1/advisor/recommendations` — Lists tenant recommendations.
+- `PATCH /api/v1/advisor/recommendations/{id}/status` — Updates status (`active` | `acknowledged` | `dismissed`).

@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1 import (
+    advisor,
     audit_logs,
     auth,
     businesses,
@@ -43,3 +44,4 @@ app.include_router(visibility.router, prefix="/api/v1")
 app.include_router(reputation.router, prefix="/api/v1")
 app.include_router(leads.router, prefix="/api/v1")
 app.include_router(growth.router, prefix="/api/v1")
+app.include_router(advisor.router, prefix="/api/v1")

@@ -24,6 +24,9 @@
 15. `jobs` — Booked/completed jobs linked to `customer_id`, `estimate_id`, and `lead_id`.
 16. `revenue_records` — Paid invoice revenue attributed to `job_id` and `source_channel` with `attribution_origin`.
 
+## Phase 5 Tables
+17. `ai_recommendations` — Grounded 6-part recommendations with `category`, `provider_used`, `status`, `supporting_data`, `confidence_level`, and `data_limitations`.
+
 ## Multi-Tenant Isolation
 - Every tenant-owned table includes an indexed `tenant_id` foreign key (`ON DELETE CASCADE`).
 - Alembic migration `0001_phase1_foundation` enables PostgreSQL Row-Level Security (RLS) on `roles`, `users`, `businesses`, `locations`, and `audit_logs` using `app.current_tenant_id`.

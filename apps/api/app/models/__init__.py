@@ -1,3 +1,4 @@
+from app.models.advisor import AIRecommendation
 from app.models.audit_log import AuditLog
 from app.models.business import Business, Location
 from app.models.growth import Customer, Estimate, Job, RevenueRecord
@@ -10,6 +11,7 @@ from app.models.user import User
 from app.models.visibility import LocalKeyword, VisibilitySnapshot
 
 __all__ = [
+    "AIRecommendation",
     "AuditLog",
     "Business",
     "Campaign",

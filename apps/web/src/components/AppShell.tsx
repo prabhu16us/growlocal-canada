@@ -11,7 +11,7 @@ const NAV_ITEMS = [
   { label: "Leads", href: "/leads", enabled: true },
   { label: "Business Growth", href: "/growth", enabled: true },
   { label: "Customers", href: "#phase-6", enabled: false },
-  { label: "AI Advisor", href: "#phase-5", enabled: false },
+  { label: "AI Advisor", href: "/advisor", enabled: true },
   { label: "Reports", href: "#phase-2", enabled: false },
   { label: "Integrations", href: "/integrations", enabled: true },
   { label: "Settings", href: "/settings", enabled: true },
