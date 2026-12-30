@@ -8,6 +8,12 @@
 5. `locations` — Canadian service-area branches (`tenant_id`, `business_id`, `city`, `province`, `postal_code`, `country`, `timezone`, `is_primary`).
 6. `audit_logs` — Immutable security and activity trail (`tenant_id`, `actor_user_id`, `action`, `resource_type`, `resource_id`, `metadata_json`, `ip_address`).
 
+## Phase 2 Tables
+7. `integrations` — Connected external providers (`provider`, `mode`: `mock` | `live`, `sync_status`, `last_synced_at`, `last_error_code`).
+8. `local_keywords` — Location-scoped tracked local search terms.
+9. `visibility_snapshots` — Historical GBP views/actions, Maps/organic rank, geo-grid JSON, competitor JSON, `is_mock`, `data_origin`.
+10. `reviews` — Deduplicated Google reviews with `sentiment`, `is_negative_alert`, and approval-gated reply state (`none` -> `draft` -> `approved` -> `published`).
+
 ## Multi-Tenant Isolation
 - Every tenant-owned table includes an indexed `tenant_id` foreign key (`ON DELETE CASCADE`).
 - Alembic migration `0001_phase1_foundation` enables PostgreSQL Row-Level Security (RLS) on `roles`, `users`, `businesses`, `locations`, and `audit_logs` using `app.current_tenant_id`.

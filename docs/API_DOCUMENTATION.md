@@ -25,3 +25,19 @@ Base URL: `/api/v1` (Health check at `/health`)
 
 ## Audit Logs
 - `GET /api/v1/audit-logs?limit=50` — Lists recent immutable audit events for the current tenant (`owner`, `manager`, `agency_advisor`).
+
+## Integrations (Phase 2)
+- `GET /api/v1/integrations` — Lists tenant integrations (`mode`: `mock` | `live`).
+- `POST /api/v1/integrations/connect-mock` — Connects an explicitly labelled mock adapter (`gbp`, `gsc`, `ga4`, `local_rank_tracker`).
+
+## Local Visibility Intelligence (Phase 2)
+- `GET /api/v1/visibility/keywords` & `POST /api/v1/visibility/keywords` — Manage tracked local keywords.
+- `POST /api/v1/visibility/sync` — Runs `MockGBPAdapter` & `MockRankTrackerAdapter` to store `VisibilitySnapshot`s.
+- `GET /api/v1/visibility/snapshots` — Lists historical visibility, geo-grid, and competitor snapshots.
+
+## Reputation Intelligence (Phase 2)
+- `POST /api/v1/reputation/sync` — Syncs and deduplicates Google reviews via `MockGBPAdapter`.
+- `GET /api/v1/reputation/reviews` & `GET /api/v1/reputation/summary` — Review feed, sentiment, and negative alerts.
+- `POST /api/v1/reputation/reviews/{review_id}/draft-reply` — Generates or saves a draft reply (`reply_status = draft`).
+- `POST /api/v1/reputation/reviews/{review_id}/approve-reply` — Customer approval gate (`reply_status = approved`).
+- `POST /api/v1/reputation/reviews/{review_id}/publish-reply` — Publishes only after prior approval (`400` otherwise).

@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.2.0] - 2026-12-30 (Phase 2: Local Visibility & Reputation Intelligence)
+### Added
+- Alembic migration `0002_phase2_visibility_reputation` adding `integrations`, `local_keywords`, `visibility_snapshots`, and `reviews` with PostgreSQL RLS policies.
+- Explicitly labelled `MockGBPAdapter` and `MockRankTrackerAdapter` (`is_mock=True`, `data_origin` provenance).
+- Visibility (`/api/v1/visibility/*`), Reputation (`/api/v1/reputation/*`), and Integrations (`/api/v1/integrations/*`) endpoints, including mandatory human-approval gate (`draft` -> `approved` -> `published`) before publishing review replies.
+- Next.js pages for `/visibility`, `/reputation`, and `/integrations`.
+- Automated Phase 2 tests in `apps/api/tests/test_phase2_visibility_reputation.py`.
+
 ## [0.1.0] - 2026-12-30 (Phase 1: SaaS Foundation)
 ### Added
 - Multi-tenant FastAPI backend (`apps/api`) with JWT access/refresh auth, bcrypt password hashing, RBAC (`owner`, `manager`, `viewer`, `agency_advisor`), businesses, Canadian locations, and immutable audit logs.

@@ -6,14 +6,14 @@ import { clearStoredTokens } from "@/lib/api";
 
 const NAV_ITEMS = [
   { label: "Overview", href: "/", enabled: true },
-  { label: "Visibility", href: "#phase-2", enabled: false },
-  { label: "Reputation", href: "#phase-2", enabled: false },
+  { label: "Visibility", href: "/visibility", enabled: true },
+  { label: "Reputation", href: "/reputation", enabled: true },
   { label: "Leads", href: "#phase-3", enabled: false },
   { label: "Business Growth", href: "#phase-4", enabled: false },
   { label: "Customers", href: "#phase-6", enabled: false },
   { label: "AI Advisor", href: "#phase-5", enabled: false },
   { label: "Reports", href: "#phase-2", enabled: false },
-  { label: "Integrations", href: "#phase-2", enabled: false },
+  { label: "Integrations", href: "/integrations", enabled: true },
   { label: "Settings", href: "/settings", enabled: true },
 ];
 
