@@ -54,7 +54,94 @@ const PLANS = [
   },
 ];
 
+const NAV_DROPDOWNS: Record<
+  string,
+  { href: string; items: Array<{ title: string; subtitle: string; href: string }> }
+> = {
+  Platform: {
+    href: "#platform",
+    items: [
+      {
+        title: "Local Visibility Intelligence",
+        subtitle: "GBP insights, Maps rank & geo-grid heatmaps",
+        href: "#platform",
+      },
+      {
+        title: "Reputation Intelligence",
+        subtitle: "Google reviews & approval-gated AI replies",
+        href: "#platform",
+      },
+      {
+        title: "Lead & Call Intelligence",
+        subtitle: "Form tracking, missed-call alerts & CPL",
+        href: "#platform",
+      },
+      {
+        title: "FSM Revenue Attribution",
+        subtitle: "Jobber, Housecall Pro & ServiceTitan sync",
+        href: "#platform",
+      },
+      {
+        title: "AI Business Advisor",
+        subtitle: "Evidence-grounded 6-part recommendations",
+        href: "#platform",
+      },
+      {
+        title: "Customer Retention & LTV",
+        subtitle: "Repeat jobs, maintenance & reactivation",
+        href: "#platform",
+      },
+    ],
+  },
+  "How It Works": {
+    href: "#how-it-works",
+    items: [
+      {
+        title: "7-Step Revenue Funnel",
+        subtitle: "Visitor → Enquiry → Estimate → Booked → Revenue",
+        href: "#how-it-works",
+      },
+      {
+        title: "Connect Your Stack",
+        subtitle: "OAuth for Google & read-only FSM sync",
+        href: "#how-it-works",
+      },
+      {
+        title: "Canadian Privacy First",
+        subtitle: "Built for PIPEDA, Quebec Law 25 & CASL",
+        href: "#how-it-works",
+      },
+    ],
+  },
+  Pricing: {
+    href: "#pricing",
+    items: [
+      {
+        title: "Local Presence — $79 CAD/mo",
+        subtitle: "GBP monitoring, local rank & reviews",
+        href: "#pricing",
+      },
+      {
+        title: "Growth Intelligence — $149 CAD/mo",
+        subtitle: "Adds Lead & Call Intelligence",
+        href: "#pricing",
+      },
+      {
+        title: "Business Growth — $249 CAD/mo",
+        subtitle: "Adds FSM revenue attribution & AI Advisor",
+        href: "#pricing",
+      },
+      {
+        title: "Managed Growth — $499+ CAD/mo",
+        subtitle: "Multi-location & dedicated onboarding",
+        href: "#pricing",
+      },
+    ],
+  },
+};
+
 export function PublicLanding() {
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [demoSubmitted, setDemoSubmitted] = useState(false);
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
@@ -75,16 +162,46 @@ export function PublicLanding() {
           </Link>
 
           <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
-            <a href="#platform" className="hover:text-brand-navy">
-              Platform
-            </a>
-            <a href="#how-it-works" className="hover:text-brand-navy">
-              How It Works
-            </a>
-            <a href="#pricing" className="hover:text-brand-navy">
-              Pricing
-            </a>
-            <a href="#demo" className="hover:text-brand-navy">
+            {Object.entries(NAV_DROPDOWNS).map(([label, menu]) => (
+              <div
+                key={label}
+                className="relative"
+                onMouseEnter={() => setOpenMenu(label)}
+                onMouseLeave={() => setOpenMenu(null)}
+              >
+                <a
+                  href={menu.href}
+                  onClick={() => setOpenMenu(null)}
+                  className="inline-flex items-center gap-1 py-1 hover:text-brand-navy"
+                >
+                  <span>{label}</span>
+                  <span className="text-[10px] text-slate-400">▼</span>
+                </a>
+
+                {openMenu === label && (
+                  <div className="absolute left-0 top-full z-30 w-72 pt-2">
+                    <div className="rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
+                      {menu.items.map((item) => (
+                        <a
+                          key={item.title}
+                          href={item.href}
+                          onClick={() => setOpenMenu(null)}
+                          className="block rounded-lg px-3 py-2 transition hover:bg-brand-bg"
+                        >
+                          <div className="text-xs font-semibold text-brand-navy">
+                            {item.title}
+                          </div>
+                          <div className="mt-0.5 text-[11px] text-slate-500">
+                            {item.subtitle}
+                          </div>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+            <a href="#demo" className="py-1 hover:text-brand-navy">
               Book a Demo
             </a>
           </nav>
