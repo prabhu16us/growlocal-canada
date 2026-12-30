@@ -41,3 +41,10 @@ Base URL: `/api/v1` (Health check at `/health`)
 - `POST /api/v1/reputation/reviews/{review_id}/draft-reply` — Generates or saves a draft reply (`reply_status = draft`).
 - `POST /api/v1/reputation/reviews/{review_id}/approve-reply` — Customer approval gate (`reply_status = approved`).
 - `POST /api/v1/reputation/reviews/{review_id}/publish-reply` — Publishes only after prior approval (`400` otherwise).
+
+## Lead Intelligence (Phase 3)
+- `GET /api/v1/campaigns` & `POST /api/v1/campaigns` — Manage marketing campaigns and monthly spend (CAD).
+- `GET /api/v1/leads` & `POST /api/v1/leads` — Capture and list enquiries with automatic phone/email deduplication.
+- `PATCH /api/v1/leads/{lead_id}` — Update lead quality, funnel stage, and response-time tracking.
+- `POST /api/v1/leads/sync-mock-calls` — Sync inbound and missed calls via `MockCallTrackingAdapter`.
+- `GET /api/v1/leads/summary` — Returns lead totals, missed calls, average response time, overall/channel CPL, and conversion rate.

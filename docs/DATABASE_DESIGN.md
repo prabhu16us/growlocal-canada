@@ -14,6 +14,10 @@
 9. `visibility_snapshots` — Historical GBP views/actions, Maps/organic rank, geo-grid JSON, competitor JSON, `is_mock`, `data_origin`.
 10. `reviews` — Deduplicated Google reviews with `sentiment`, `is_negative_alert`, and approval-gated reply state (`none` -> `draft` -> `approved` -> `published`).
 
+## Phase 3 Tables
+11. `campaigns` — Marketing channel campaigns with `monthly_spend_cad` and `spend_data_origin`.
+12. `leads` — Enquiries from web forms, calls, and missed calls with normalized phone/email deduplication, `source_channel`, `data_origin`, `is_mock`, `quality`, `stage`, and `response_time_minutes`.
+
 ## Multi-Tenant Isolation
 - Every tenant-owned table includes an indexed `tenant_id` foreign key (`ON DELETE CASCADE`).
 - Alembic migration `0001_phase1_foundation` enables PostgreSQL Row-Level Security (RLS) on `roles`, `users`, `businesses`, `locations`, and `audit_logs` using `app.current_tenant_id`.

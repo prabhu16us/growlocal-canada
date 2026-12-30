@@ -7,6 +7,7 @@ from app.api.v1 import (
     businesses,
     health,
     integrations,
+    leads,
     reputation,
     tenants,
     users,
@@ -39,3 +40,4 @@ app.include_router(audit_logs.router, prefix="/api/v1")
 app.include_router(integrations.router, prefix="/api/v1")
 app.include_router(visibility.router, prefix="/api/v1")
 app.include_router(reputation.router, prefix="/api/v1")
+app.include_router(leads.router, prefix="/api/v1")

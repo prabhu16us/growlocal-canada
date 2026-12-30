@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.3.0] - 2026-12-30 (Phase 3: Lead Intelligence)
+### Added
+- Alembic migration `0003_phase3_lead_intelligence` adding `campaigns` and `leads` with PostgreSQL RLS policies.
+- Phone/email normalization, duplicate lead detection, response-time calculation, and CPL aggregation (`app.services.lead_intelligence`).
+- Explicitly labelled `MockCallTrackingAdapter` for call & missed-call lead ingestion.
+- Campaigns & Leads endpoints (`/api/v1/campaigns`, `/api/v1/leads`, `/api/v1/leads/sync-mock-calls`, `/api/v1/leads/summary`).
+- Next.js `/leads` page with `measured`/`estimated` and `Mock Data` labels.
+- Automated Phase 3 tests in `apps/api/tests/test_phase3_leads.py`.
+
 ## [0.2.0] - 2026-12-30 (Phase 2: Local Visibility & Reputation Intelligence)
 ### Added
 - Alembic migration `0002_phase2_visibility_reputation` adding `integrations`, `local_keywords`, `visibility_snapshots`, and `reviews` with PostgreSQL RLS policies.

@@ -92,3 +92,44 @@ class MockRankTrackerAdapter:
                 }
             ],
         )
+
+
+class MockCallTrackingAdapter:
+    """Explicitly labelled Mock Call Tracking adapter (CallRail / Twilio stand-in)."""
+
+    provider = "call_tracking"
+    is_mock = True
+
+    def fetch_recent_calls(self, city: str) -> AdapterSyncResult:
+        now = datetime.now(timezone.utc)
+        return AdapterSyncResult(
+            provider=self.provider,
+            is_mock=True,
+            data_origin="measured",
+            records=[
+                {
+                    "external_id": "mock-call-001",
+                    "contact_name": "Liam Chen",
+                    "phone": "+1-416-555-0142",
+                    "service_requested": "furnace_repair",
+                    "lead_type": "phone_call",
+                    "source_channel": "google_ads",
+                    "is_missed_call": False,
+                    "received_at": now - timedelta(hours=6),
+                    "first_responded_at": now - timedelta(hours=5, minutes=52),
+                    "notes": f"Inbound call for emergency furnace check in {city}.",
+                },
+                {
+                    "external_id": "mock-call-002",
+                    "contact_name": "Unknown Caller (416-555-0199)",
+                    "phone": "+1-416-555-0199",
+                    "service_requested": "drain_cleaning",
+                    "lead_type": "missed_call",
+                    "source_channel": "gbp",
+                    "is_missed_call": True,
+                    "received_at": now - timedelta(hours=2),
+                    "first_responded_at": None,
+                    "notes": "Missed call after 4 rings; no callback logged yet.",
+                },
+            ],
+        )
