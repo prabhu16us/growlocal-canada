@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { label: "Visibility", href: "/visibility", enabled: true },
   { label: "Reputation", href: "/reputation", enabled: true },
   { label: "Leads", href: "/leads", enabled: true },
-  { label: "Business Growth", href: "#phase-4", enabled: false },
+  { label: "Business Growth", href: "/growth", enabled: true },
   { label: "Customers", href: "#phase-6", enabled: false },
   { label: "AI Advisor", href: "#phase-5", enabled: false },
   { label: "Reports", href: "#phase-2", enabled: false },

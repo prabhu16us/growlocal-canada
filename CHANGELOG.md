@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.4.0] - 2026-12-30 (Phase 4: Business Growth & FSM Integrations)
+### Added
+- Alembic migration `0004_phase4_business_growth` adding `customers`, `estimates`, `jobs`, and `revenue_records` with PostgreSQL RLS policies.
+- Explicitly labelled `MockJobberAdapter` and lead-to-revenue attribution service (`app.services.growth_attribution`).
+- Business Growth API endpoints (`/api/v1/growth/sync-mock-jobber`, `/api/v1/growth/estimates`, `/api/v1/growth/jobs`, `/api/v1/growth/summary`).
+- Next.js `/growth` page and FSM mock connectors (`jobber`, `housecall_pro`, `servicetitan`) in `/integrations`.
+- Automated Phase 4 tests in `apps/api/tests/test_phase4_growth.py`.
+
 ## [0.3.0] - 2026-12-30 (Phase 3: Lead Intelligence)
 ### Added
 - Alembic migration `0003_phase3_lead_intelligence` adding `campaigns` and `leads` with PostgreSQL RLS policies.

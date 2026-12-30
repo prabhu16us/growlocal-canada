@@ -133,3 +133,99 @@ class MockCallTrackingAdapter:
                 },
             ],
         )
+
+
+class MockJobberAdapter:
+    """Explicitly labelled Mock Jobber FSM adapter (customers, quotes, jobs, invoices)."""
+
+    provider = "jobber"
+    is_mock = True
+
+    def fetch_fsm_bundle(self, city: str) -> AdapterSyncResult:
+        now = datetime.now(timezone.utc)
+        return AdapterSyncResult(
+            provider=self.provider,
+            is_mock=True,
+            data_origin="measured",
+            records=[
+                {
+                    "customer": {
+                        "external_id": "jobber-cust-101",
+                        "full_name": "Claire Martin",
+                        "phone": "+1-416-555-0101",
+                        "email": "claire@example.ca",
+                        "city": city,
+                    },
+                    "estimate": {
+                        "external_id": "jobber-est-201",
+                        "service_category": "hvac",
+                        "amount_cad": 4200.0,
+                        "status": "accepted",
+                        "inferred_channel": "google_ads",
+                        "issued_at": now - timedelta(days=10),
+                    },
+                    "job": {
+                        "external_id": "jobber-job-301",
+                        "title": "High-Efficiency Furnace Replacement",
+                        "service_category": "hvac",
+                        "status": "completed",
+                        "scheduled_at": now - timedelta(days=7),
+                        "completed_at": now - timedelta(days=6),
+                    },
+                    "invoice": {
+                        "external_id": "jobber-inv-401",
+                        "amount_cad": 4200.0,
+                        "recorded_at": now - timedelta(days=5),
+                    },
+                },
+                {
+                    "customer": {
+                        "external_id": "jobber-cust-102",
+                        "full_name": "Liam Chen",
+                        "phone": "+1-416-555-0142",
+                        "email": "liam.chen@example.ca",
+                        "city": city,
+                    },
+                    "estimate": {
+                        "external_id": "jobber-est-202",
+                        "service_category": "plumbing",
+                        "amount_cad": 1850.0,
+                        "status": "declined",
+                        "inferred_channel": "organic_seo",
+                        "issued_at": now - timedelta(days=4),
+                    },
+                    "job": None,
+                    "invoice": None,
+                },
+                {
+                    "customer": {
+                        "external_id": "jobber-cust-101",
+                        "full_name": "Claire Martin",
+                        "phone": "+1-416-555-0101",
+                        "email": "claire@example.ca",
+                        "city": city,
+                    },
+                    "estimate": {
+                        "external_id": "jobber-est-203",
+                        "service_category": "hvac",
+                        "amount_cad": 240.0,
+                        "status": "accepted",
+                        "inferred_channel": "referral",
+                        "issued_at": now - timedelta(days=2),
+                    },
+                    "job": {
+                        "external_id": "jobber-job-303",
+                        "title": "Annual Duct & Thermostat Check",
+                        "service_category": "hvac",
+                        "status": "completed",
+                        "scheduled_at": now - timedelta(days=1),
+                        "completed_at": now - timedelta(hours=12),
+                    },
+                    "invoice": {
+                        "external_id": "jobber-inv-403",
+                        "amount_cad": 240.0,
+                        "recorded_at": now - timedelta(hours=10),
+                    },
+                },
+            ],
+        )

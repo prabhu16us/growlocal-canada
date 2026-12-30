@@ -48,3 +48,8 @@ Base URL: `/api/v1` (Health check at `/health`)
 - `PATCH /api/v1/leads/{lead_id}` — Update lead quality, funnel stage, and response-time tracking.
 - `POST /api/v1/leads/sync-mock-calls` — Sync inbound and missed calls via `MockCallTrackingAdapter`.
 - `GET /api/v1/leads/summary` — Returns lead totals, missed calls, average response time, overall/channel CPL, and conversion rate.
+
+## Business Growth & FSM Revenue (Phase 4)
+- `POST /api/v1/growth/sync-mock-jobber` — Idempotently syncs customers, estimates, jobs, and revenue from `MockJobberAdapter` and links them to tracked leads.
+- `GET /api/v1/growth/estimates` & `GET /api/v1/growth/jobs` — Lists tenant estimates and jobs.
+- `GET /api/v1/growth/summary` — Returns estimate acceptance rate, lost opportunities, booked/completed jobs, repeat customers, attributed revenue, and per-channel ROI.

@@ -18,6 +18,9 @@ const PROVIDERS = [
   { id: "gsc", name: "Google Search Console", desc: "Organic search clicks, impressions & queries" },
   { id: "ga4", name: "Google Analytics 4", desc: "Website traffic & conversion events" },
   { id: "local_rank_tracker", name: "Local Rank Tracker", desc: "Geo-grid & Maps ranking snapshots" },
+  { id: "jobber", name: "Jobber (FSM)", desc: "Quotes, booked jobs & invoices via GraphQL (Primary MVP partner)" },
+  { id: "housecall_pro", name: "Housecall Pro (FSM)", desc: "Requires customer MAX Plan for open API access" },
+  { id: "servicetitan", name: "ServiceTitan (FSM)", desc: "Enterprise FSM (Marketplace Partner Program)" },
 ];
 
 export default function IntegrationsPage() {

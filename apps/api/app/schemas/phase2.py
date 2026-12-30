@@ -6,7 +6,9 @@ from pydantic import BaseModel, ConfigDict, Field
 
 class IntegrationConnectMockRequest(BaseModel):
     location_id: uuid.UUID
-    provider: str = Field(pattern="^(gbp|gsc|ga4|local_rank_tracker)$")
+    provider: str = Field(
+        pattern="^(gbp|gsc|ga4|local_rank_tracker|jobber|housecall_pro|servicetitan)$"
+    )
 
 
 class IntegrationResponse(BaseModel):

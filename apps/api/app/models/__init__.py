@@ -1,5 +1,6 @@
 from app.models.audit_log import AuditLog
 from app.models.business import Business, Location
+from app.models.growth import Customer, Estimate, Job, RevenueRecord
 from app.models.integration import Integration
 from app.models.lead import Campaign, Lead
 from app.models.reputation import Review
@@ -12,11 +13,15 @@ __all__ = [
     "AuditLog",
     "Business",
     "Campaign",
+    "Customer",
     "DEFAULT_ROLE_PERMISSIONS",
+    "Estimate",
     "Integration",
+    "Job",
     "Lead",
     "LocalKeyword",
     "Location",
+    "RevenueRecord",
     "Review",
     "Role",
     "Tenant",

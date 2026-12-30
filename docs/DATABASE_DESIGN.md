@@ -18,6 +18,12 @@
 11. `campaigns` — Marketing channel campaigns with `monthly_spend_cad` and `spend_data_origin`.
 12. `leads` — Enquiries from web forms, calls, and missed calls with normalized phone/email deduplication, `source_channel`, `data_origin`, `is_mock`, `quality`, `stage`, and `response_time_minutes`.
 
+## Phase 4 Tables
+13. `customers` — Synced FSM customers with `total_jobs_count` and `lifetime_revenue_cad`.
+14. `estimates` — Quotes/estimates with `status` (`sent` | `accepted` | `declined` | `expired`), `amount_cad`, and attributed `source_channel`.
+15. `jobs` — Booked/completed jobs linked to `customer_id`, `estimate_id`, and `lead_id`.
+16. `revenue_records` — Paid invoice revenue attributed to `job_id` and `source_channel` with `attribution_origin`.
+
 ## Multi-Tenant Isolation
 - Every tenant-owned table includes an indexed `tenant_id` foreign key (`ON DELETE CASCADE`).
 - Alembic migration `0001_phase1_foundation` enables PostgreSQL Row-Level Security (RLS) on `roles`, `users`, `businesses`, `locations`, and `audit_logs` using `app.current_tenant_id`.
